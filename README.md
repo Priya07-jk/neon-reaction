@@ -1,30 +1,37 @@
-## Devvit Phaser Starter
+# Neon Reaction (Reddit Devvit Webview Hackathon)
 
-A starter to build web applications on Reddit's developer platform
+A daily Rube Goldberg physics puzzle built entirely natively for Reddit using the new Devvit Webview API.
 
-- [Devvit](https://developers.reddit.com/): A way to build and deploy immersive games on Reddit
-- [Vite](https://vite.dev/): For compiling the webView
-- [Phaser](https://phaser.io/): 2D game engine
-- [Hono](https://hono.dev/): For backend logic
-- [TypeScript](https://www.typescriptlang.org/): For type safety
+## Overview
+Most Reddit mini-games are simple clickers or text-based quizzes. This project pushes the limits of the new Devvit Webview API to create a game that feels like a premium native application, combining deep physics mechanics with the classic addictive "daily puzzle" format.
 
-## Getting Started
+Every 24 hours, the Reddit Redis backend serves a new puzzle configuration (a ball drop location, a target, and a set of unique obstacles like spinning windmills). Players must drag and drop neon ramps to construct a perfect path to bounce the ball into the target. Because players have complete freedom to place ramps anywhere, there are infinite ways to solve the daily puzzle. When they win, their victory is immediately recorded in the global Redis database to track total solves.
 
-> Make sure you have Node 22 downloaded on your machine before running!
+## Architecture
+This project is built using a modern full-stack web architecture integrated directly into Reddit.
 
-1. Run `npm create devvit@latest --template=phaser`
-2. Go through the installation wizard. You will need to create a Reddit account and connect it to Reddit developers
-3. Copy the command on the success page into your terminal
+### Frontend (Webview)
+- **Phaser 3:** Used for the core game rendering engine and UI.
+- **Matter.js:** A 2D rigid-body physics engine integrated into Phaser to handle gravity, collisions, restitution (bounciness), and spinning constraints.
+- **Aesthetics:** The cyberpunk neon look is achieved purely through code using additive blending, custom graphics primitives, and particle emitters, rather than relying on external image assets.
 
-## Commands
+### Backend (Devvit)
+- **Devvit API:** The core Reddit developer platform.
+- **Hono:** Used for API routing to create endpoints that the webview fetches from.
+- **Redis:** The Devvit built-in Redis database dynamically serves the daily level configuration and securely records global victory counts.
 
-- `npm run dev`: Starts a development server where you can develop your application live on Reddit.
-- `npm run build`: Builds your client and server projects
-- `npm run deploy`: Uploads a new version of your app
-- `npm run launch`: Publishes your app for review
-- `npm run login`: Logs your CLI into Reddit
-- `npm run type-check`: Type checks, lints, and prettifies your app
+## Technical Challenges Overcome
+Integrating a full 2D physics engine inside a Reddit Webview presented several challenges:
+- **Responsive Scaling:** Ensuring the Phaser canvas scales perfectly across different devices and mobile screens without cropping out UI elements (solved using Phaser.Scale.FIT).
+- **Data Synchronization:** Ensuring smooth communication between the Phaser frontend and the Devvit Hono backend required strict TypeScript typing to prevent data mismatches when loading the complex puzzle configurations.
 
-## Credits
+## Future Roadmap
+In the future, the goal is to allow players to save their exact ramp coordinates to the Redis database when they win. This would allow the game to dynamically render a "ghost" replay of the craziest, most highly-upvoted Rube Goldberg machine built by the community that day.
 
-Thanks to the Phaser team for [providing a great template](https://github.com/phaserjs/template-vite-ts)!
+## Built With
+- Devvit
+- TypeScript
+- Phaser 3
+- Matter.js
+- Redis
+- Hono
