@@ -1,0 +1,53 @@
+body.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #090514;
+  background-image:
+    linear-gradient(#1d1135 1px, transparent 1px),
+    linear-gradient(90deg, #1d1135 1px, transparent 1px);
+  background-size: 40px 40px;
+  font-family: 'Courier New', Courier, monospace;
+  color: #00f3ff;
+}
+
+.content {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 36px;
+  margin: 0 0 10px 0;
+  color: #00f3ff;
+  text-shadow: 0 0 15px #00f3ff;
+}
+
+.description {
+  font-size: 16px;
+  color: #ff007f;
+  text-shadow: 0 0 10px #ff007f;
+}
+
+.start-button {
+  background-color: #111;
+  color: #39ff14;
+  border: 2px solid #39ff14;
+  padding: 15px 30px;
+  font-size: 18px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+}
+
+.start-button:hover {
+  background-color: #39ff14;
+  color: #111;
+  box-shadow: 0 0 25px rgba(57, 255, 20, 0.8);
+}
